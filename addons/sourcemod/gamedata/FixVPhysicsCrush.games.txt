@@ -1,0 +1,27 @@
+"Games"
+{
+	"cstrike"
+	{
+		"Offsets"
+		{
+			// Linux x86_64 only: the servers run srcds_run_64. Checked on CS:S build 11345315 (steam.inf).
+			// Vtable indices of CPhysicsObject in vphysics_srv.so, counted from the first virtual slot
+			// (the D2 destructor, index 0; on Linux the destructor takes two slots).
+			// Windows is not listed on purpose: it was not checked, so the plugin fails loudly there.
+			"CPhysicsObject::SetGameFlags"
+			{
+				"linux64"	"19"
+			}
+			"CPhysicsObject::GetGameFlags"
+			{
+				"linux64"	"20"
+			}
+			// Byte offset of IPhysicsObject *m_pPhysicsObject in CBaseEntity, server_srv.so: 0x310
+			// (CBaseEntity::VPhysicsDestroyObject reads it at 0x310(%rdi)). m_CollisionGroup is at 0x308.
+			"CBaseEntity::m_pPhysicsObject"
+			{
+				"linux64"	"784"
+			}
+		}
+	}
+}
